@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Gasto Exacto PR | Cloud Edition</title>
+    <title>Gasto Exacto PR | Master Edition</title>
     <link rel="manifest" href="./manifest.json">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
     
-    <!-- SDKs de Firebase (Modo Compatibilidad) -->
+    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -20,170 +20,137 @@
         }
         .light-theme { --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --primary: #0284c7; }
 
-        body, html { margin: 0; padding: 0; background: var(--bg); font-family: 'Poppins', sans-serif; color: var(--text); transition: 0.3s; overflow-x: hidden; }
+        body, html { margin: 0; padding: 0; background: var(--bg); font-family: 'Poppins', sans-serif; color: var(--text); transition: 0.3s; overflow-x: hidden; padding-bottom: 100px; }
 
-        /* --- SPLASH SCREEN --- */
-        #splash {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #0f172a; z-index: 10002; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; transition: 0.8s ease-out;
-        }
+        /* SPLASH */
+        #splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f172a; z-index: 10002; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 0.8s; }
         .cart-anim { font-size: 80px; animation: moveCart 2s infinite ease-in-out; }
         @keyframes moveCart { 0% { transform: translateX(-150px); } 50% { transform: translateX(0px); } 100% { transform: translateX(150px); } }
 
-        /* --- AUTH SCREEN --- */
-        #auth-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--bg); z-index: 10001; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; padding: 20px;
-        }
-        .auth-card { background: var(--card); padding: 30px; border-radius: 35px; width: 100%; max-width: 400px; text-align: center; border: 2px solid var(--brand-color); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        /* UI ELEMENTS */
+        .gas-bar { background: #facc15; color: #000; width: 100%; padding: 10px; font-size: 11px; font-weight: 800; text-align: center; position: sticky; top: 0; z-index: 1000; }
+        .container { width: 92%; max-width: 450px; margin: 15px auto; background: var(--card); border-radius: 35px; padding: 25px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); }
+        
+        .sync-badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: rgba(0,0,0,0.3); color: var(--success); display: flex; align-items: center; gap: 4px; margin-top: 5px; }
 
-        /* --- GAS BAR --- */
-        .gas-bar { background: #facc15; color: #000; width: 100%; padding: 10px; font-size: 11px; font-weight: 800; text-align: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        /* NAV */
+        .view-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); background: var(--card); border: 2px solid var(--brand-color); border-radius: 50px; display: flex; padding: 5px; gap: 5px; z-index: 999; width: 90%; max-width: 400px; }
+        .nav-btn { flex: 1; border: none; background: none; color: white; padding: 12px; border-radius: 40px; font-weight: 800; font-size: 12px; cursor: pointer; }
+        .nav-btn.active { background: var(--brand-color); color: #000; }
 
-        .app-content { display: flex; flex-direction: column; align-items: center; padding: 15px; }
-        .container { width: 100%; max-width: 450px; background: var(--card); border-radius: 35px; padding: 25px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); }
-
-        #boricua-msg { background: rgba(56, 189, 248, 0.1); border-left: 5px solid var(--primary); padding: 12px; border-radius: 10px; margin-bottom: 20px; font-size: 13px; color: var(--primary); font-style: italic; }
-
+        /* TABS & BUTTONS */
         .tabs-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
-        .tab { background: #334155; border: none; padding: 10px 18px; border-radius: 50px; color: white; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.3s; }
-        .tab.active { background: var(--brand-color); color: #000; transform: scale(1.05); }
+        .tab { background: #334155; border: none; padding: 10px 18px; border-radius: 50px; color: white; font-size: 11px; font-weight: 700; }
+        .tab.active { background: var(--brand-color); color: #000; }
+        .btn-shopper { background: #fff; color: #000; font-size: 11px; border-radius: 15px; padding: 10px; width: 100%; font-weight: 800; margin-bottom: 15px; border: 2px solid #000; }
 
-        .billboard { background: rgba(0,0,0,0.2); border: 2px solid var(--brand-color); border-radius: 25px; padding: 18px; text-align: center; margin-bottom: 20px; cursor: pointer; }
+        /* CARDS */
+        .ebt-card { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); border-radius: 25px; padding: 18px; color: white; margin-bottom: 20px; }
+        .progress-fill { height: 100%; width: 0%; background: var(--success); transition: 0.6s; border-radius: 10px; }
+        .item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 15px; margin-bottom: 8px; font-size: 14px; border-left: 4px solid var(--brand-color); }
+        
+        /* PHOTOS */
+        .photo-section { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 20px; border: 1px dashed var(--primary); margin: 15px 0; text-align: center; }
+        #photo-preview { width: 100%; max-height: 150px; object-fit: contain; margin-top: 10px; display: none; border-radius: 10px; }
 
-        .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
-        .q-box { background: rgba(255,255,255,0.05); padding: 10px 5px; border-radius: 18px; text-align: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); }
-        .q-box span { font-size: 22px; display: block; }
-        .q-box label { font-size: 9px; font-weight: 800; display: block; }
-
-        .ebt-card { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); border-radius: 25px; padding: 18px; color: white; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-        .ebt-input { width: 100%; border: none; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 12px; color: white; font-weight: 800; text-align: center; margin-top: 10px; font-size: 20px; outline: none; }
-        .progress-bar { height: 10px; background: rgba(255,255,255,0.2); border-radius: 10px; margin: 12px 0; overflow: hidden; }
-        .progress-fill { height: 100%; width: 0%; background: var(--success); border-radius: 10px; transition: 0.6s ease; }
-
-        .chef-card { background: #312e81; border-radius: 25px; padding: 18px; margin-bottom: 20px; border: 1px solid var(--accent); }
-        .chef-textarea { width: 100%; background: rgba(0,0,0,0.2); border: none; border-radius: 12px; padding: 10px; color: white; font-family: inherit; font-size: 13px; resize: none; outline: none; box-sizing: border-box; }
-
-        .item-row { display: flex; justify-content: space-between; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 15px; margin-bottom: 8px; font-size: 14px; border-left: 4px solid var(--brand-color); }
-        .total-panel { background: #000; border-radius: 25px; padding: 25px; text-align: center; border: 3px solid var(--brand-color); margin-top: 15px; }
-        .total-panel h1 { font-size: 45px; margin: 0; color: var(--success); }
-
-        .btn { border: none; border-radius: 18px; padding: 16px; font-weight: 800; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.3s; font-size: 14px; }
-        .btn-google { background: white; color: #000; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
-        .btn-finalize { background: var(--success); color: #000; margin-top: 20px; box-shadow: 0 10px 20px rgba(74, 222, 128, 0.3); }
-        .btn-del { background: none; border: none; color: var(--danger); font-weight: 800; cursor: pointer; margin-left: 10px; }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+        
+        .btn { border: none; border-radius: 18px; padding: 16px; font-weight: 800; width: 100%; margin-top: 10px; cursor: pointer; }
     </style>
 </head>
 <body onload="initApp()">
 
-    <!-- SPLASH PANTALLA -->
     <div id="splash">
         <div class="cart-anim">🛒</div>
-        <div style="font-weight: 800; color: var(--brand-color); margin-top: 20px; letter-spacing: 2px;">GASTO EXACTO PR</div>
+        <div style="font-weight: 800; color: var(--brand-color); margin-top: 20px;">GASTO EXACTO PR</div>
     </div>
 
-    <!-- PANTALLA DE ACCESO CLOUD -->
-    <div id="auth-screen">
-        <div class="auth-card">
-            <h2 style="margin:0">¡Dime a ver! 🇵🇷</h2>
-            <p style="font-size: 13px; opacity: 0.8; margin-bottom: 25px;">Sincroniza tus compras con la nube de Google.</p>
-            
-            <button class="btn btn-google" onclick="loginWithGoogle()">
-                <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="20"> Continuar con Google
-            </button>
-            
-            <button class="btn" style="background: transparent; color: white; border: 1px solid #334155;" onclick="enterAsGuest()">Entrar como Visitante</button>
+    <div id="auth-screen" style="display:none; position:fixed; top:0; width:100%; height:100%; background:var(--bg); z-index:10001; align-items:center; justify-content:center;">
+        <div class="container" style="text-align:center;">
+            <h2>¡Dime a ver! 🇵🇷</h2>
+            <p>Guarda tus recibos y fotos en la nube.</p>
+            <button class="btn" style="background:white; color:black;" onclick="loginWithGoogle()">Continuar con Google</button>
+            <button class="btn" style="background:transparent; color:white; border:1px solid #334155;" onclick="enterAsGuest()">Modo Visitante</button>
         </div>
     </div>
 
-    <div class="gas-bar" id="gas-prices">⛽ GASOLINA PR: Reg. 91¢ | Prem. 99¢ | Diesel 94¢</div>
+    <div class="gas-bar">⛽ GASOLINA PR: Reg. 91¢ | Prem. 99¢ | Diesel 94¢</div>
 
     <div class="app-content">
         <div class="container">
-            
-            <div id="boricua-msg">¡Buen provecho familia! Hoy se compra inteligente. 🇵🇷</div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <div id="user-tag" style="font-size: 11px; font-weight: 800; color: var(--brand-color);">GASTO EXACTO 🛒</div>
-                <button onclick="logout()" id="logout-btn" style="display:none; background:none; border:none; color:var(--danger); cursor:pointer; font-size: 11px; font-weight: 800;">CERRAR SESIÓN</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <div>
+                    <div id="user-tag" style="font-size: 11px; font-weight: 800; color: var(--brand-color);">GASTO EXACTO 🛒</div>
+                    <div id="sync-status" class="sync-badge">☁️ Conectado</div>
+                </div>
+                <button onclick="logout()" id="logout-btn" style="background:none; border:none; color:var(--danger); font-size: 11px;">LOGOUT</button>
             </div>
 
             <div class="tabs-scroll">
                 <button class="tab active" onclick="updateSuper('Econo', this, '#4ade80')">ECONO</button>
                 <button class="tab" onclick="updateSuper('Selectos', this, '#fbbf24')">SELECTOS</button>
-                <button class="tab" onclick="updateSuper('Mr. Special', this, '#ef4444')">MR. SPECIAL</button>
                 <button class="tab" onclick="updateSuper('Walmart', this, '#38bdf8')">WALMART</button>
             </div>
 
-            <div class="billboard" onclick="addBillboardOffer()">
-                <small id="super-tag" style="font-weight: 800; color: var(--brand-color);">ECONO</small>
-                <h2 id="special-name" style="margin: 5px 0;">Cargando...</h2>
-                <div id="special-price" style="font-size: 28px; color: var(--brand-color); font-weight: 800;">$0.00</div>
-            </div>
+            <button class="btn-shopper" onclick="openShopper()">📰 VER SHOPPER SEMANAL</button>
 
-            <div class="quick-grid">
-                <div class="q-box" onclick="fastAdd('Leche', 3.45)"><span>🥛</span><label>Leche</label></div>
-                <div class="q-box" onclick="fastAdd('Pan', 2.99)"><span>🥖</span><label>Pan</label></div>
-                <div class="q-box" onclick="fastAdd('Huevos', 2.85)"><span>🥚</span><label>Huevos</label></div>
-                <div class="q-box" onclick="fastAdd('Arroz', 1.89)"><span>🍚</span><label>Arroz</label></div>
-            </div>
-
-            <div class="ebt-card">
-                <div style="font-size: 11px; display: flex; justify-content: space-between;"><b>BALANCE EBT / PAN</b><b id="ebt-pct">0%</b></div>
-                <input type="number" id="ebt-val" class="ebt-input" placeholder="0.00" oninput="calc()">
-                <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
-                <div style="font-size: 13px;">Me sobran: <b id="ebt-left">$0.00</b></div>
-            </div>
-
-            <div class="chef-card">
-                <h4 style="margin: 0 0 10px 0; color: var(--accent); font-size: 14px;">👨‍🍳 Chef Boricua AI</h4>
-                <textarea id="recipe-input" class="chef-textarea" rows="2" placeholder="Escribe ingredientes (ej: pollo, adobo)"></textarea>
-                <button class="btn" style="background: var(--accent); color:white; padding: 8px; font-size: 12px; margin-top:5px;" onclick="askChef()">¿QUÉ COCINO?</button>
-                <div id="recipe-output" style="font-size: 11px; margin-top:10px; color:#cbd5e1;"></div>
-            </div>
-
-            <div style="margin-bottom: 12px;">
-                <label style="font-size: 10px; font-weight: 800; color: var(--primary);">PRODUCTO</label>
-                <input type="text" id="manual-name" style="width:100%; padding:12px; border-radius:12px; border:1px solid #334155; background:#0f172a; color:white; box-sizing:border-box;" placeholder="Nombre...">
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
-                <div>
-                    <label style="font-size: 10px; font-weight: 800; color: var(--primary);">PRECIO $</label>
-                    <input type="number" id="manual-price" style="width:100%; padding:12px; border-radius:12px; border:1px solid #334155; background:#0f172a; color:white; box-sizing:border-box;" placeholder="0.00">
+            <!-- VISTA: CARRITO -->
+            <div id="view-cart" class="view-section active">
+                <div class="ebt-card">
+                    <div style="font-size: 11px; display: flex; justify-content: space-between;"><b>BALANCE EBT / PAN</b><b id="ebt-pct">0%</b></div>
+                    <input type="number" id="ebt-val" style="width:100%; background:rgba(0,0,0,0.2); border:none; color:white; padding:10px; border-radius:10px; text-align:center; font-weight:800; margin-top:10px;" placeholder="0.00" oninput="markDirty()">
+                    <div style="height:10px; background:rgba(255,255,255,0.2); border-radius:10px; margin:10px 0;"><div id="progress-fill" class="progress-fill"></div></div>
+                    <div style="font-size:12px;">Sobran: <b id="ebt-left">$0.00</b></div>
                 </div>
-                <div>
-                    <label style="font-size: 10px; font-weight: 800; color: var(--primary);">IVU (11.5%)</label>
-                    <select id="manual-tax" style="width:100%; padding:12px; border-radius:12px; border:1px solid #334155; background:#0f172a; color:white; box-sizing:border-box;">
-                        <option value="0">0% Comida</option>
-                        <option value="0.115">11.5% Otros</option>
-                    </select>
+
+                <div id="list-render"></div>
+
+                <div style="background:#000; padding:20px; border-radius:25px; text-align:center; border:2px solid var(--brand-color);">
+                    <span style="font-size:10px;">TOTAL A PAGAR</span>
+                    <h1 id="total-display" style="margin:0; color:var(--success);">$0.00</h1>
                 </div>
+
+                <div class="photo-section">
+                    <div style="font-size:11px; font-weight:800; color:var(--primary);">📸 FOTO DEL RECIBO REAL</div>
+                    <input type="file" id="receipt-file" accept="image/*" capture="environment" style="display:none;" onchange="compressAndPreview(this)">
+                    <button class="btn" style="background:var(--primary); color:white; padding:8px; width:auto;" onclick="document.getElementById('receipt-file').click()">TOMAR FOTO</button>
+                    <img id="photo-preview">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                    <input type="text" id="manual-name" style="padding:12px; border-radius:12px; background:#0f172a; border:1px solid #334155; color:white;" placeholder="Producto...">
+                    <input type="number" id="manual-price" style="padding:12px; border-radius:12px; background:#0f172a; border:1px solid #334155; color:white;" placeholder="0.00">
+                </div>
+                <button class="btn" style="background:var(--brand-color); color:#000;" onclick="manualAdd()">+ AÑADIR</button>
+                <button class="btn" style="background:var(--success); color:#000;" id="btn-final" onclick="finalizePurchase()">✅ FINALIZAR Y GUARDAR</button>
             </div>
-            
-            <button class="btn" style="background:var(--brand-color); color:#000;" onclick="manualAdd()">+ AÑADIR A LA LISTA</button>
 
-            <div id="list-render" style="margin-top: 20px;"></div>
-
-            <div class="total-panel">
-                <span style="font-size: 12px;">TOTAL A PAGAR</span>
-                <h1 id="total-display" style="font-size: 45px; margin: 0; color: var(--success);">$0.00</h1>
+            <!-- VISTA: PLANIFICACIÓN -->
+            <div id="view-planning" class="view-section">
+                <h3>📝 Mi Lista de Compra</h3>
+                <div style="display:flex; gap:10px;">
+                    <input type="text" id="plan-input" style="flex:1; padding:12px; border-radius:12px; background:#0f172a; border:1px solid var(--primary); color:white;" placeholder="Ej: Arroz, Café...">
+                    <button class="btn" style="margin:0; width:50px; background:var(--primary);" onclick="addPlanItem()">+</button>
+                </div>
+                <div id="plan-render" style="margin-top:20px;"></div>
             </div>
 
-            <button class="btn btn-finalize" onclick="finalizePurchase()">✅ FINALIZAR Y GUARDAR EN NUBE</button>
-            <button class="btn" style="background:#25D366; color:white;" onclick="sendWhatsApp()">📲 ENVIAR POR WHATSAPP</button>
-
-            <div style="margin-top: 30px;">
-                <h3 style="font-size: 15px; border-bottom: 1px solid #334155; padding-bottom: 10px;">📜 RECIBOS EN LA NUBE</h3>
+            <!-- HISTORIAL -->
+            <div id="history-section" style="margin-top:30px;">
+                <h4 style="border-bottom:1px solid #334155; padding-bottom:5px;">📜 HISTORIAL</h4>
                 <div id="history-list"></div>
             </div>
         </div>
     </div>
 
+    <div class="view-nav">
+        <button class="nav-btn active" id="nav-cart" onclick="switchView('cart')">🛒 CARRITO</button>
+        <button class="nav-btn" id="nav-plan" onclick="switchView('plan')">📝 MI LISTA</button>
+    </div>
+
     <script>
-        // --- CONFIGURACIÓN FIREBASE ACTUALIZADA ---
+        // CONFIGURACIÓN
         const firebaseConfig = {
             apiKey: "AIzaSyDmdemYmpSvHRVDlwvbHb3Krr904N73-Ys",
             authDomain: "gasto-exacto-pr-a89a1.firebaseapp.com",
@@ -196,182 +163,118 @@
         };
 
         firebase.initializeApp(firebaseConfig);
-        const auth = firebase.auth();
-        const db = firebase.firestore();
+        const auth = firebase.auth(); const db = firebase.firestore();
         const provider = new firebase.auth.GoogleAuthProvider();
 
-        let cart = [];
-        let currentUser = null;
-        let currentS = "Econo";
-        let sIndex = 0;
+        let cart = []; let planningList = []; let currentUser = null; 
+        let currentS = "Econo"; let base64Image = ""; let isDirty = false;
 
-        const specials = {
-            'Econo': [{n:"Pollo lb", p:0.99}, {n:"Habichuelas", p:0.89}],
-            'Selectos': [{n:"Café Molido", p:3.45}, {n:"Leche Suiza", p:3.25}],
-            'Mr. Special': [{n:"Chuletas lb", p:1.69}, {n:"Pan Holsum", p:2.99}],
-            'Walmart': [{n:"Detergente", p:10.97}, {n:"Agua 24pk", p:3.88}]
-        };
-
-        const frases = ["¡Dale que tú puedes! 🇵🇷", "¡A fuego! Tienes el control. 🔥", "Hoy el PAN rinde. ✨", "¡No olvides el adobo! 🍛"];
+        const shopperLinks = { 'Econo': 'https://www.supermercadosecono.com/shoppers/', 'Selectos': 'https://www.supermercadosselectos.com/shopper/', 'Walmart': 'https://www.walmartpr.com/shopper' };
 
         function initApp() {
-            setTimeout(() => {
-                document.getElementById('splash').style.opacity = '0';
-                setTimeout(() => document.getElementById('splash').style.display = 'none', 800);
-            }, 2500);
-
+            setTimeout(() => document.getElementById('splash').style.display='none', 2000);
             auth.onAuthStateChanged(user => {
-                if (user) {
+                if(user) {
                     currentUser = user;
-                    document.getElementById('auth-screen').style.display = 'none';
-                    document.getElementById('logout-btn').style.display = 'block';
-                    document.getElementById('user-tag').innerText = "HOLA, " + user.displayName.split(" ")[0].toUpperCase();
-                    loadCloudHistory();
-                } else {
-                    document.getElementById('auth-screen').style.display = 'flex';
+                    document.getElementById('auth-screen').style.display='none';
+                    document.getElementById('user-tag').innerText = "HOLA, " + user.displayName.toUpperCase();
+                    loadCloudData(); loadCloudHistory(); startHeartbeat();
+                } else { document.getElementById('auth-screen').style.display='flex'; }
+            });
+        }
+
+        // AUTO-GUARDADO
+        function markDirty() { isDirty = true; calc(); }
+        function startHeartbeat() { setInterval(() => { if(isDirty) saveSession(); }, 30000); }
+
+        async function saveSession() {
+            if(!currentUser) return;
+            await db.collection('current_sessions').doc(currentUser.uid).set({
+                cart, planningList, ebt: parseFloat(document.getElementById('ebt-val').value) || 0
+            });
+            isDirty = false; document.getElementById('sync-status').innerText = "☁️ Sincronizado";
+        }
+
+        async function loadCloudData() {
+            const doc = await db.collection('current_sessions').doc(currentUser.uid).get();
+            if(doc.exists) {
+                const d = doc.data(); cart = d.cart || []; planningList = d.planningList || [];
+                document.getElementById('ebt-val').value = d.ebt || 0;
+                renderCart(); renderPlan(); calc();
+            }
+        }
+
+        // FOTO COMPRIMIDA
+        function compressAndPreview(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image(); img.src = e.target.result;
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        canvas.width = 600; canvas.height = img.height * (600/img.width);
+                        ctx.drawImage(img, 0,0, canvas.width, canvas.height);
+                        base64Image = canvas.toDataURL('image/jpeg', 0.5);
+                        document.getElementById('photo-preview').src = base64Image;
+                        document.getElementById('photo-preview').style.display='block';
+                    }
                 }
-            });
-
-            document.getElementById('boricua-msg').innerText = frases[Math.floor(Math.random() * frases.length)];
-            showNextSpecial();
-        }
-
-        async function loginWithGoogle() {
-            try { await auth.signInWithPopup(provider); } 
-            catch (e) { alert("Error al conectar con Google"); }
-        }
-
-        function enterAsGuest() {
-            document.getElementById('auth-screen').style.display = 'none';
-            document.getElementById('user-tag').innerText = "MODO VISITANTE";
-        }
-
-        function logout() { auth.signOut(); location.reload(); }
-
-        function updateSuper(name, btn, color) {
-            currentS = name;
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            btn.classList.add('active');
-            document.documentElement.style.setProperty('--brand-color', color);
-            document.getElementById('super-tag').innerText = name;
-            sIndex = 0;
-            showNextSpecial();
-        }
-
-        function showNextSpecial() {
-            const list = specials[currentS];
-            const item = list[sIndex];
-            document.getElementById('special-name').innerText = item.n;
-            document.getElementById('special-price').innerText = `$${item.p.toFixed(2)}`;
-            sIndex = (sIndex + 1) % list.length;
-        }
-        setInterval(showNextSpecial, 3000);
-
-        function fastAdd(n, p) {
-            cart.push({ name: n, price: p, tax: 0 });
-            calc();
-        }
-
-        function addBillboardOffer() {
-            const list = specials[currentS];
-            const item = list[sIndex === 0 ? list.length - 1 : sIndex - 1];
-            fastAdd(item.n, item.p);
-        }
-
-        function manualAdd() {
-            const name = document.getElementById('manual-name').value || "Producto";
-            const price = parseFloat(document.getElementById('manual-price').value);
-            const tax = parseFloat(document.getElementById('manual-tax').value) || 0;
-            if(!price) return;
-            cart.push({ name, price: price, tax: (price * tax) });
-            document.getElementById('manual-name').value = "";
-            document.getElementById('manual-price').value = "";
-            calc();
-        }
-
-        function deleteItem(i) {
-            cart.splice(i, 1);
-            calc();
-        }
-
-        function calc() {
-            const render = document.getElementById('list-render');
-            render.innerHTML = "";
-            let grandTotal = 0;
-            cart.forEach((item, i) => {
-                const totalItem = item.price + item.tax;
-                grandTotal += totalItem;
-                render.innerHTML += `
-                    <div class="item-row">
-                        <span>${item.name}</span>
-                        <span>$${totalItem.toFixed(2)} <button class="btn-del" onclick="deleteItem(${i})">✕</button></span>
-                    </div>`;
-            });
-
-            document.getElementById('total-display').innerText = `$${grandTotal.toFixed(2)}`;
-            
-            const ebt = parseFloat(document.getElementById('ebt-val').value) || 0;
-            const left = ebt - grandTotal;
-            const pct = ebt > 0 ? Math.min((grandTotal / ebt) * 100, 100) : 0;
-            
-            document.getElementById('progress-fill').style.width = pct + "%";
-            document.getElementById('ebt-left').innerText = `$${left.toFixed(2)}`;
-            document.getElementById('ebt-pct').innerText = Math.round(pct) + "%";
-            document.getElementById('ebt-left').style.color = left < 0 ? 'var(--danger)' : 'var(--success)';
+                reader.readAsDataURL(input.files[0]);
+            }
         }
 
         async function finalizePurchase() {
-            if(cart.length === 0) return;
-            const total = document.getElementById('total-display').innerText;
-            const record = {
-                date: new Date().toLocaleString(),
-                total: total,
-                itemsCount: cart.length,
-                timestamp: firebase.firestore.FieldValue.serverTimestamp()
-            };
-
-            if(currentUser) {
-                await db.collection('users').doc(currentUser.uid).collection('history').add(record);
-                alert("¡Recibo guardado en la nube! ☁️");
-                loadCloudHistory();
-            } else {
-                alert("Compra finalizada localmente.");
-            }
-            cart = []; calc();
+            if(!cart.length || !currentUser) return;
+            const btn = document.getElementById('btn-final');
+            btn.disabled = true; btn.innerText = "⏳ GUARDANDO...";
+            await db.collection('users').doc(currentUser.uid).collection('history').add({
+                date: new Date().toLocaleString(), total: document.getElementById('total-display').innerText,
+                photo: base64Image, timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            cart = []; planningList = []; await saveSession();
+            alert("¡Guardado! ✅"); location.reload();
         }
 
         async function loadCloudHistory() {
-            if(!currentUser) return;
-            try {
-                const snapshot = await db.collection('users').doc(currentUser.uid).collection('history').orderBy('timestamp', 'desc').limit(5).get();
-                const list = document.getElementById('history-list');
-                list.innerHTML = "";
-                snapshot.forEach(doc => {
-                    const p = doc.data();
-                    list.innerHTML += `<div class="item-row" style="border-left: 4px solid var(--primary); font-size:12px;"><span>${p.date}</span><b>${p.total}</b></div>`;
-                });
-            } catch(e) { console.log(e); }
+            const snap = await db.collection('users').doc(currentUser.uid).collection('history').orderBy('timestamp','desc').limit(5).get();
+            const list = document.getElementById('history-list'); list.innerHTML = "";
+            snap.forEach(doc => {
+                const p = doc.data();
+                const img = p.photo ? `<img src="${p.photo}" class="history-img" onclick="window.open().document.write('<img src=\\'${p.photo}\\' style=\\'width:100%\\'>')">` : "";
+                list.innerHTML += `<div class="item-row"><div><small>${p.date}</small><br><b>${p.total}</b></div>${img}</div>`;
+            });
         }
 
-        function askChef() {
-            const input = document.getElementById('recipe-input').value.toLowerCase();
-            const out = document.getElementById('recipe-output');
-            if(!input) return;
-            out.innerText = "Pensando como abuela... 👵";
-            setTimeout(() => {
-                if(input.includes("pollo")) out.innerText = "¡Haz un Pollo Guisao con papitas y sofrito!";
-                else if(input.includes("carne")) out.innerText = "¡Eso grita Biftec Encebollado con vinagre!";
-                else out.innerText = "¡Échale adobo y sazón a lo que tengas y queda nítido!";
-            }, 800);
+        // LÓGICA GENERAL
+        function switchView(v) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('view-'+v).classList.add('active');
+            document.getElementById('nav-'+v).classList.add('active');
         }
 
-        function sendWhatsApp() {
-            let texto = `🛒 *MI COMPRA PR*\n`;
-            cart.forEach(i => texto += `• ${i.name} ($${(i.price + i.tax).toFixed(2)})\n`);
-            texto += `\n*TOTAL: ${document.getElementById('total-display').innerText}*`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`);
+        function manualAdd() {
+            const n = document.getElementById('manual-name').value;
+            const p = parseFloat(document.getElementById('manual-price').value);
+            if(!p) return;
+            cart.push({name: n || "Producto", price: p, qty: 1});
+            renderCart(); markDirty();
+            document.getElementById('manual-name').value = ""; document.getElementById('manual-price').value = "";
         }
-    </script>
-</body>
 
-</html>
+        function renderCart() {
+            const r = document.getElementById('list-render'); r.innerHTML = "";
+            cart.forEach((item, i) => {
+                r.innerHTML += `<div class="item-row"><span>${item.name}</span><b>$${(item.price * item.qty).toFixed(2)}</b></div>`;
+            });
+        }
+
+        function calc() {
+            let total = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            document.getElementById('total-display').innerText = `$${total.toFixed(2)}`;
+            const ebt = parseFloat(document.getElementById('ebt-val').value) || 0;
+            const pct = ebt > 0 ? Math.min((total/ebt)*100, 100) : 0;
+            document.getElementById('progress-fill').style.width = pct + "%";
+            document.getElementById('ebt-left').innerText = `$${(ebt - total).toFixed(2)}`;
+        }
