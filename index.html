@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Gasto Exacto PR | Elite Master Pro</title>
+    <title>Gasto Exacto PR | Elite Master Final</title>
     <link rel="manifest" href="./manifest.json">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -18,7 +18,6 @@
             --success: #4ade80; --text: #f8fafc; --brand-color: #4ade80; 
             --warning: #fbbf24; --danger: #ef4444; --accent: #f43f5e;
         }
-        /* ESTILOS MODO CLARO */
         .light-mode {
             --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --primary: #0284c7;
             --brand-color: #16a34a;
@@ -32,39 +31,40 @@
         .cart-anim { font-size: 80px; animation: moveCart 2s infinite ease-in-out; }
         @keyframes moveCart { 0% { transform: translateX(-150px); } 50% { transform: translateX(0px); } 100% { transform: translateX(150px); } }
 
-        /* UI */
-        .gas-bar { background: #facc15; color: #000; width: 100%; padding: 10px; font-size: 11px; font-weight: 800; text-align: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        /* GAS BAR */
+        .gas-bar { background: #facc15; color: #000; width: 100%; padding: 10px; font-size: 11px; font-weight: 800; text-align: center; position: sticky; top: 0; z-index: 1000; }
         .container { width: 92%; max-width: 450px; margin: 15px auto; background: var(--card); border-radius: 35px; padding: 25px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); }
 
         .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .btn-connect { background: #fff; color: #000; padding: 5px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; border: none; cursor: pointer; }
-        
-        /* BOTÓN TEMA */
-        .theme-toggle { background: rgba(255,255,255,0.1); border: none; color: var(--text); padding: 8px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+        .theme-toggle { background: rgba(255,255,255,0.1); border: none; color: var(--text); padding: 8px; border-radius: 50%; cursor: pointer; font-size: 18px; }
 
         .family-bar { background: rgba(56, 189, 248, 0.1); border-radius: 15px; padding: 10px 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--primary); font-size: 11px; }
 
+        /* TABS */
         .tabs-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
-        .tab { background: #334155; border: none; padding: 10px 18px; border-radius: 50px; color: white; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .tab { background: #334155; border: none; padding: 10px 18px; border-radius: 50px; color: white; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
         .tab.active { background: var(--brand-color); color: #000; }
 
+        /* EBT CARD */
         .ebt-card { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); border-radius: 25px; padding: 20px; color: white; margin-bottom: 20px; text-align: center; }
         .ebt-input { width: 80%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 12px; border-radius: 12px; text-align: center; font-weight: 800; font-size: 24px; outline: none; margin: 10px auto; display: block; }
-        .progress-fill { height: 100%; width: 0%; background: var(--success); border-radius: 10px; transition: 0.5s; }
+        .progress-fill { height: 10px; width: 0%; background: var(--success); border-radius: 10px; transition: 0.5s; }
 
+        /* PRODUCT LIST CON BOTONES DE CANTIDAD */
         .item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 15px; margin-bottom: 8px; font-size: 14px; border-left: 4px solid var(--brand-color); color: var(--text); }
-        .qty-controls { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.1); padding: 4px 8px; border-radius: 10px; }
-        .qty-btn { background: var(--brand-color); border: none; color: #000; width: 26px; height: 26px; border-radius: 5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .qty-controls { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.1); padding: 5px 10px; border-radius: 10px; }
+        .qty-btn { background: var(--brand-color); border: none; color: #000; width: 28px; height: 28px; border-radius: 6px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .qty-num { font-weight: 800; min-width: 20px; text-align: center; }
         .tax-badge { font-size: 9px; background: var(--accent); color: white; padding: 2px 4px; border-radius: 4px; margin-left: 5px; font-weight: 800; }
 
-        /* PANEL DE TOTAL REVOLUCIONARIO */
+        /* TOTAL PANEL */
         .total-panel { background: #000; padding: 20px; border-radius: 25px; text-align: center; border: 2px solid var(--brand-color); margin: 25px 0; color: white; }
         .total-main { margin: 0; color: var(--success); font-size: 42px; line-height: 1; }
         .breakdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); }
         .breakdown-box { text-align: center; }
-        .breakdown-box small { font-size: 9px; opacity: 0.7; letter-spacing: 1px; display: block; margin-bottom: 3px; }
-        .breakdown-box b { font-size: 16px; color: #fff; }
+        .breakdown-box small { font-size: 9px; opacity: 0.7; display: block; margin-bottom: 3px; }
 
+        /* NAV ABAJO */
         .view-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); background: var(--card); border: 2px solid var(--brand-color); border-radius: 50px; display: flex; padding: 5px; gap: 5px; z-index: 999; width: 94%; max-width: 450px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
         .nav-btn { flex: 1; border: none; background: none; color: var(--text); padding: 12px 5px; border-radius: 40px; font-weight: 800; font-size: 10px; cursor: pointer; }
         .nav-btn.active { background: var(--brand-color); color: #000; }
@@ -75,12 +75,17 @@
         .btn-add { background: var(--brand-color); color: #000; margin-bottom: 30px; }
         .btn-finalize { background: var(--success); color: #000; margin-top: 30px; }
 
+        /* RECEIPT HISTORY */
+        .receipt-card { background: #fff; color: #000; border-radius: 5px; padding: 20px; margin-bottom: 20px; font-family: 'Courier Prime', monospace; box-shadow: 0 5px 15px rgba(0,0,0,0.2); position: relative; }
+        .receipt-header { text-align: center; border-bottom: 1px dashed #000; padding-bottom: 10px; margin-bottom: 10px; }
+        .receipt-store { font-weight: 700; font-size: 18px; display: block; }
+        .receipt-item { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+        .receipt-footer { border-top: 1px dashed #000; margin-top: 10px; padding-top: 10px; }
+        .btn-wa { background: #25D366; color: white; padding: 10px; border-radius: 10px; border: none; font-weight: 800; font-size: 11px; width: 100%; margin-top: 15px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+
         .photo-section { background: rgba(56, 189, 248, 0.05); padding: 15px; border-radius: 20px; border: 1px dashed var(--primary); margin: 20px 0; text-align: center; }
         #photo-preview { width: 100%; max-height: 150px; object-fit: contain; margin-top: 10px; display: none; border-radius: 10px; }
-        .history-card { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 20px; margin-bottom: 12px; border-left: 5px solid var(--primary); color: var(--text); }
-
         .manual-input { padding: 15px; border-radius: 15px; background: rgba(0,0,0,0.05); border: 1px solid #334155; color: var(--text); outline: none; font-size: 14px; width: 100%; box-sizing: border-box; }
-        .light-mode .manual-input { background: #fff; }
     </style>
 </head>
 <body>
@@ -94,11 +99,11 @@
     <div id="auth-screen" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg); z-index:10001; align-items:center; justify-content:center;">
         <div class="container" style="text-align:center;">
             <h2>¡Dime a ver! 🇵🇷</h2>
-            <p style="font-size: 13px; opacity: 0.8;">Sincroniza tus compras y fotos en la nube.</p>
+            <p>Sincroniza tus compras en la nube.</p>
             <button class="btn" style="background:white; color:black; display:flex; align-items:center; justify-content:center; gap:10px;" onclick="loginWithGoogle()">
                 <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="18"> Continuar con Google
             </button>
-            <button class="btn" style="background:transparent; color:white; border:1px solid #334155; margin-top:10px;" onclick="enterAsGuest()">Entrar sin cuenta</button>
+            <button class="btn" style="background:transparent; color:white; border:1px solid #334155; margin-top:10px;" onclick="enterAsGuest()">Modo Visitante</button>
         </div>
     </div>
 
@@ -115,7 +120,7 @@
                         <div id="sync-status" style="font-size: 9px; color: var(--success); font-weight: 800;">☁️ En línea</div>
                     </div>
                 </div>
-                <button id="guest-login-btn" class="btn-connect" onclick="loginWithGoogle()">🔗 CONECTAR</button>
+                <button id="guest-login-btn" style="background:white; color:black; border:none; padding:5px 10px; border-radius:10px; font-size:10px; font-weight:800; cursor:pointer; display:none;" onclick="loginWithGoogle()">🔗 CONECTAR</button>
                 <button onclick="logout()" id="logout-btn" style="background:none; border:none; color:var(--danger); font-size: 10px; font-weight:800; display:none; cursor:pointer;">SALIR</button>
             </div>
 
@@ -154,22 +159,15 @@
                 </select>
                 <button class="btn btn-add" onclick="manualAdd()">+ AÑADIR ARTÍCULO</button>
 
+                <!-- LISTA CON BOTONES DE CANTIDAD -->
                 <div id="list-render"></div>
 
-                <!-- PANEL DE TOTAL CON DESGLOSE -->
                 <div class="total-panel">
-                    <span style="font-size:10px; letter-spacing:1px; opacity:0.8;">TOTAL A PAGAR</span>
+                    <span style="font-size:10px; opacity:0.8;">TOTAL A PAGAR</span>
                     <h1 class="total-main" id="total-display">$0.00</h1>
-                    
                     <div class="breakdown-grid">
-                        <div class="breakdown-box">
-                            <small>💳 EBT / PAN</small>
-                            <b id="total-ebt">$0.00</b>
-                        </div>
-                        <div class="breakdown-box">
-                            <small>💵 EFECTIVO</small>
-                            <b id="total-cash">$0.00</b>
-                        </div>
+                        <div class="breakdown-box"><small>💳 EBT</small><b id="total-ebt">$0.00</b></div>
+                        <div class="breakdown-box"><small>💵 EFECTIVO</small><b id="total-cash">$0.00</b></div>
                     </div>
                 </div>
 
@@ -185,9 +183,9 @@
 
             <!-- VISTA 2: LISTA -->
             <div id="view-plan" class="view-section">
-                <h3>📝 Mi Lista de Compra</h3>
+                <h3>📝 Mi Lista</h3>
                 <div style="display:flex; gap:10px; margin-bottom:20px;">
-                    <input type="text" id="plan-input" class="manual-input" style="flex:1;" placeholder="Ej: Café, Adobo...">
+                    <input type="text" id="plan-input" class="manual-input" style="flex:1;" placeholder="Ej: Arroz, Café...">
                     <button class="btn" style="margin:0; width:55px; background:var(--primary); color:white;" onclick="addPlanItem()">+</button>
                 </div>
                 <div id="plan-render"></div>
@@ -195,7 +193,7 @@
 
             <!-- VISTA 3: RECIBOS -->
             <div id="view-history" class="view-section">
-                <h3>📜 Recibos Guardados</h3>
+                <h3>📜 Recibos Detallados</h3>
                 <div id="history-list"></div>
             </div>
 
@@ -224,9 +222,9 @@
         let cart = []; let planningList = []; let currentUser = null; 
         let base64Image = ""; let isDirty = false;
         let familyId = null; let unsubscribe = null;
+        let currentStore = "ECONO";
 
         document.addEventListener('DOMContentLoaded', () => {
-            // Cargar tema guardado
             if(localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
             updateThemeIcon();
 
@@ -243,8 +241,7 @@
                     if(user) {
                         currentUser = user;
                         document.getElementById('auth-screen').style.display='none';
-                        logoutBtn.style.display='block';
-                        connectBtn.style.display='none';
+                        logoutBtn.style.display='block'; connectBtn.style.display='none';
                         document.getElementById('family-section').style.display='flex';
                         document.getElementById('user-tag').innerText = "HOLA, " + user.displayName.split(" ")[0].toUpperCase();
                         const userDoc = await db.collection('users').doc(user.uid).get();
@@ -253,8 +250,7 @@
                         setInterval(() => { if(isDirty) saveAndSync(); }, 20000);
                     } else {
                         document.getElementById('user-tag').innerText = "MODO INVITADO";
-                        connectBtn.style.display='block';
-                        logoutBtn.style.display='none';
+                        connectBtn.style.display='block'; logoutBtn.style.display='none';
                         document.getElementById('family-section').style.display='none';
                     }
                     if(splash) splash.style.display = 'none';
@@ -262,20 +258,16 @@
             } catch(e) { console.error(e); }
         });
 
-        // --- TEMA CLARO/OSCURO ---
         function toggleTheme() {
             document.body.classList.toggle('light-mode');
-            const isLight = document.body.classList.contains('light-mode');
-            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
             updateThemeIcon();
         }
 
         function updateThemeIcon() {
-            const isLight = document.body.classList.contains('light-mode');
-            document.getElementById('theme-btn').innerText = isLight ? '☀️' : '🌙';
+            document.getElementById('theme-btn').innerText = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
         }
 
-        // --- SINCRONIZACIÓN ---
         function setupFamilySync(id) {
             if(unsubscribe) unsubscribe();
             familyId = id;
@@ -315,7 +307,6 @@
             setupFamilySync(id);
         }
 
-        // --- VISTAS ---
         function switchView(v) {
             document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -323,7 +314,7 @@
             document.getElementById('btn-nav-'+v).classList.add('active');
         }
 
-        // --- CARRITO ---
+        // --- CARRITO CON CANTIDAD CORREGIDO ---
         window.manualAdd = () => {
             const n = document.getElementById('manual-name').value;
             const p = parseFloat(document.getElementById('manual-price').value);
@@ -343,15 +334,14 @@
         function renderCart() {
             const r = document.getElementById('list-render'); r.innerHTML = "";
             cart.forEach((item, i) => {
-                const tax = (item.price * item.qty) * (item.taxRate || 0);
-                const totalItem = (item.price * item.qty) + tax;
+                const totalItem = (item.price * item.qty) + ((item.price * item.qty) * (item.taxRate || 0));
                 r.innerHTML += `
                     <div class="item-row">
                         <div><b>${item.name}</b> ${item.taxRate > 0 ? '<span class="tax-badge">IVU</span>' : ''}<br><small>$${item.price.toFixed(2)} c/u</small></div>
                         <div style="display:flex; align-items:center;">
                             <div class="qty-controls">
                                 <button class="qty-btn" onclick="updateQty(${i},-1)">-</button>
-                                <b>${item.qty}</b>
+                                <b class="qty-num">${item.qty}</b>
                                 <button class="qty-btn" onclick="updateQty(${i},1)">+</button>
                             </div>
                             <b style="min-width:60px; text-align:right;">$${totalItem.toFixed(2)}</b>
@@ -361,67 +351,65 @@
         }
 
         function calc() {
-            let totalEBT = 0;
-            let totalCash = 0;
-
+            let tEBT = 0, tCash = 0;
             cart.forEach(i => {
                 const base = i.price * i.qty;
-                if(i.taxRate > 0) {
-                    const tax = base * i.taxRate;
-                    totalCash += (base + tax);
-                } else {
-                    totalEBT += base;
-                }
+                if(i.taxRate > 0) tCash += (base + (base * i.taxRate));
+                else tEBT += base;
             });
-
-            const grandTotal = totalEBT + totalCash;
-            document.getElementById('total-display').innerText = `$${grandTotal.toFixed(2)}`;
-            document.getElementById('total-ebt').innerText = `$${totalEBT.toFixed(2)}`;
-            document.getElementById('total-cash').innerText = `$${totalCash.toFixed(2)}`;
+            const total = tEBT + tCash;
+            document.getElementById('total-display').innerText = `$${total.toFixed(2)}`;
+            document.getElementById('total-ebt').innerText = `$${tEBT.toFixed(2)}`;
+            document.getElementById('total-cash').innerText = `$${tCash.toFixed(2)}`;
 
             const ebtBal = parseFloat(document.getElementById('ebt-val').value) || 0;
-            const pct = ebtBal > 0 ? Math.min((totalEBT/ebtBal)*100, 100) : 0;
+            const pct = ebtBal > 0 ? Math.min((tEBT/ebtBal)*100, 100) : 0;
             document.getElementById('progress-fill').style.width = pct + "%";
-            document.getElementById('ebt-left').innerText = `$${(ebtBal - totalEBT).toFixed(2)}`;
-            document.getElementById('ebt-left').style.color = (ebtBal - totalEBT) < 0 ? 'var(--danger)' : 'var(--success)';
+            document.getElementById('ebt-left').innerText = `$${(ebtBal - tEBT).toFixed(2)}`;
+            document.getElementById('ebt-left').style.color = (ebtBal - tEBT) < 0 ? 'var(--danger)' : 'var(--success)';
             document.getElementById('ebt-pct').innerText = Math.round(pct) + "%";
         }
 
         window.markDirty = () => { isDirty = true; calc(); if(currentUser) document.getElementById('sync-status').innerText = "☁️ Guardando..."; };
 
         window.finalizePurchase = async () => {
-            if(!cart.length) return;
-            if(!currentUser) return alert("Conecta tu cuenta para guardar.");
-            if(!confirm("¿Finalizar compra y guardar recibo?")) return;
-            const totalStr = `EBT: ${document.getElementById('total-ebt').innerText} | CASH: ${document.getElementById('total-cash').innerText}`;
-            await db.collection('users').doc(currentUser.uid).collection('history').add({
-                date: new Date().toLocaleString(), total: document.getElementById('total-display').innerText, breakdown: totalStr, photo: base64Image, timestamp: firebase.firestore.FieldValue.serverTimestamp()
-            });
-            cart = []; planningList = []; await saveAndSync();
-            location.reload();
+            if(!cart.length || !currentUser) return alert("Añade productos primero.");
+            if(!confirm("¿Deseas finalizar la compra y guardar en la nube?")) return;
+
+            const now = new Date();
+            const record = {
+                store: currentStore,
+                day: now.toLocaleDateString('es-PR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
+                time: now.toLocaleTimeString('es-PR', { hour: '2-digit', minute: '2-digit' }),
+                items: cart,
+                total: document.getElementById('total-display').innerText,
+                ebtPart: document.getElementById('total-ebt').innerText,
+                cashPart: document.getElementById('total-cash').innerText,
+                photo: base64Image,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            try {
+                await db.collection('users').doc(currentUser.uid).collection('history').add(record);
+                cart = []; planningList = []; await saveAndSync();
+                alert("¡Recibo guardado! ✅"); location.reload();
+            } catch(e) { alert("Error"); }
         };
 
         async function loadCloudHistory() {
             if(!currentUser) return;
-            const snap = await db.collection('users').doc(currentUser.uid).collection('history').orderBy('timestamp','desc').limit(10).get();
+            const snap = await db.collection('users').doc(currentUser.uid).collection('history').orderBy('timestamp','desc').limit(15).get();
             const list = document.getElementById('history-list'); list.innerHTML = "";
             snap.forEach(doc => {
                 const p = doc.data();
-                const img = p.photo ? `<img src="${p.photo}" style="width:40px; height:40px; border-radius:5px; margin-right:10px;" onclick="window.open().document.write('<img src=\\'${p.photo}\\' style=\\'width:100%\\'>')">` : "";
-                list.innerHTML += `
-                    <div class="history-card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                            <div><small>${p.date}</small><br><b style="font-size:18px; color:var(--success);">${p.total}</b><br><small style="font-size:8px; opacity:0.7">${p.breakdown || ''}</small></div>
-                            ${img}
-                        </div>
-                        <button class="btn-wa" onclick="shareWhatsApp('${p.date}', '${p.total}', '${p.breakdown || ''}')">📲 COMPARTIR RECIBO</button>
-                    </div>`;
+                let itemsHtml = p.items.map(i => `<div class="receipt-item"><span>${i.qty}x ${i.name}</span><span>$${((i.price * i.qty) + (i.price * i.qty * (i.taxRate || 0))).toFixed(2)}</span></div>`).join('');
+                const imgHtml = p.photo ? `<img src="${p.photo}" style="width:100%; border-radius:10px; margin-top:10px;" onclick="window.open().document.write('<img src=\\'${p.photo}\\' style=\\'width:100%\\'>')">` : "";
+                list.innerHTML += `<div class="receipt-card"><div class="receipt-header"><span class="receipt-store">${p.store}</span><small>${p.day} | ${p.time}</small></div><div class="receipt-body">${itemsHtml}</div><div class="receipt-footer"><div class="receipt-item" style="font-weight:700"><span>TOTAL</span><span>${p.total}</span></div></div>${imgHtml}<button class="btn-wa" onclick="shareDetailedWhatsApp('${p.store}', '${p.day}', '${p.total}')">📲 COMPARTIR</button></div>`;
             });
         }
 
-        window.shareWhatsApp = (date, total, breakdown) => {
-            const msg = `🛒 *Recibo Digital Gasto Exacto PR*\n\n📅 *Fecha:* ${date}\n💰 *Total:* ${total}\n📊 *Desglose:* ${breakdown}\n\n🇵🇷 _¡Ahorramos de show!_`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+        window.shareDetailedWhatsApp = (s, d, t) => {
+            window.open(`https://wa.me/?text=${encodeURIComponent(`🛒 *Recibo Gasto Exacto PR*\n🏪 ${s}\n📅 ${d}\n💰 TOTAL: ${t}`)}`);
         }
 
         window.addPlanItem = () => {
@@ -439,10 +427,10 @@
 
         window.moveToCart = (i) => {
             const name = planningList[i];
-            const p = prompt(`Precio de ${name}?`, "0.00");
+            const p = prompt(`Precio de ${name}?`);
             if(p) {
-                const hasTax = confirm(`Lleva IVU (11.5%) el producto: ${name}?`);
-                cart.push({name: name, price: parseFloat(p), taxRate: hasTax ? 0.115 : 0, qty: 1});
+                const tax = confirm("Lleva IVU (11.5%)?");
+                cart.push({name, price: parseFloat(p), taxRate: tax ? 0.115 : 0, qty: 1});
                 planningList.splice(i, 1); 
                 if(currentUser) saveAndSync(); else { renderCart(); renderPlan(); calc(); }
                 switchView('cart');
@@ -450,6 +438,7 @@
         };
 
         window.updateSuper = (n, b, c) => {
+            currentStore = n.toUpperCase();
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             b.classList.add('active'); document.documentElement.style.setProperty('--brand-color', c);
         };
