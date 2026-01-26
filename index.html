@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Gasto Exacto PR | Elite Master Pro</title>
+    <title>Gasto Exacto PR | Master Edition Pro</title>
     <link rel="manifest" href="./manifest.json">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
     
@@ -26,7 +26,7 @@
         .cart-anim { font-size: 80px; animation: moveCart 2s infinite ease-in-out; }
         @keyframes moveCart { 0% { transform: translateX(-150px); } 50% { transform: translateX(0px); } 100% { transform: translateX(150px); } }
 
-        /* GAS */
+        /* UI */
         .gas-bar { background: #facc15; color: #000; width: 100%; padding: 10px; font-size: 11px; font-weight: 800; text-align: center; position: sticky; top: 0; z-index: 1000; }
         .container { width: 92%; max-width: 450px; margin: 15px auto; background: var(--card); border-radius: 35px; padding: 25px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); }
 
@@ -34,7 +34,7 @@
         .family-bar { background: rgba(56, 189, 248, 0.1); border-radius: 15px; padding: 10px 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--primary); font-size: 11px; }
 
         .tabs-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
-        .tab { background: #334155; border: none; padding: 10px 18px; border-radius: 50px; color: white; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        .tab { background: #334155; border: none; padding: 10px 18px; border-radius: 50px; color: white; font-size: 11px; font-weight: 700; cursor: pointer; }
         .tab.active { background: var(--brand-color); color: #000; }
 
         /* EBT */
@@ -42,31 +42,33 @@
         .ebt-input { width: 80%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 12px; border-radius: 12px; text-align: center; font-weight: 800; font-size: 24px; outline: none; margin: 10px auto; display: block; }
         .progress-fill { height: 10px; width: 0%; background: var(--success); border-radius: 10px; transition: 0.5s; }
 
-        /* LISTA */
+        /* LISTA CON CANTIDAD E IVU */
         .item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 15px; margin-bottom: 8px; font-size: 14px; border-left: 4px solid var(--brand-color); }
-        .qty-controls { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.2); padding: 4px 8px; border-radius: 10px; }
-        .qty-btn { background: var(--brand-color); border: none; color: #000; width: 22px; height: 22px; border-radius: 5px; font-weight: 800; cursor: pointer; }
+        .qty-controls { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.2); padding: 4px 8px; border-radius: 10px; margin: 0 10px; }
+        .qty-btn { background: var(--brand-color); border: none; color: #000; width: 22px; height: 22px; border-radius: 5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .tax-badge { font-size: 9px; background: var(--accent); color: white; padding: 2px 4px; border-radius: 4px; margin-left: 5px; }
 
         .total-panel { background: #000; padding: 25px; border-radius: 25px; text-align: center; border: 2px solid var(--brand-color); margin: 25px 0; }
         .total-panel h1 { margin: 0; color: var(--success); font-size: 48px; }
 
-        /* NAV ABAJO (3 BOTONES) */
+        /* NAV ABAJO */
         .view-nav { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); background: var(--card); border: 2px solid var(--brand-color); border-radius: 50px; display: flex; padding: 5px; gap: 5px; z-index: 999; width: 94%; max-width: 450px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
         .nav-btn { flex: 1; border: none; background: none; color: white; padding: 12px 5px; border-radius: 40px; font-weight: 800; font-size: 10px; cursor: pointer; text-align: center; }
         .nav-btn.active { background: var(--brand-color); color: #000; }
         
-        /* SECCIONES */
         .view-section { display: none; }
         .view-section.active { display: block; }
         
         .btn { border: none; border-radius: 18px; padding: 16px; font-weight: 800; width: 100%; cursor: pointer; transition: 0.3s; }
         .btn-add { background: var(--brand-color); color: #000; margin-bottom: 30px; }
         .btn-finalize { background: var(--success); color: #000; margin-top: 30px; }
-        .btn-wa { background: #25D366; color: white; padding: 6px 12px; border-radius: 10px; font-size: 10px; border: none; cursor: pointer; }
+        .btn-wa { background: #25D366; color: white; padding: 8px 12px; border-radius: 10px; font-size: 10px; border: none; cursor: pointer; font-weight: 800; }
 
         .photo-section { background: rgba(56, 189, 248, 0.05); padding: 15px; border-radius: 20px; border: 1px dashed var(--primary); margin: 20px 0; text-align: center; }
         #photo-preview { width: 100%; max-height: 150px; object-fit: contain; margin-top: 10px; display: none; border-radius: 10px; }
         .history-card { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 20px; margin-bottom: 12px; border-left: 5px solid var(--primary); }
+
+        .manual-input { padding: 15px; border-radius: 15px; background: #0f172a; border: 1px solid #334155; color: white; outline: none; font-size: 14px; }
     </style>
 </head>
 <body>
@@ -123,13 +125,18 @@
                     <div style="font-size:13px;">Sobran: <b id="ebt-left">$0.00</b></div>
                 </div>
 
+                <!-- INPUTS CON IVU -->
                 <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 10px;">
-                    <input type="text" id="manual-name" style="padding:15px; border-radius:15px; background:#0f172a; border:1px solid #334155; color:white;" placeholder="Producto..." list="productos-pr">
+                    <input type="text" id="manual-name" class="manual-input" placeholder="Producto..." list="productos-pr">
                     <datalist id="productos-pr">
-                        <option value="Arroz"><option value="Habichuelas"><option value="Leche"><option value="Pan Sobao"><option value="Café"><option value="Huevos"><option value="Pollo">
+                        <option value="Arroz Corto"><option value="Habichuelas"><option value="Leche Suiza"><option value="Pan Sobao"><option value="Café Yaucono"><option value="Huevos"><option value="Aceite Mazola">
                     </datalist>
-                    <input type="number" id="manual-price" style="padding:15px; border-radius:15px; background:#0f172a; border:1px solid #334155; color:white;" placeholder="0.00">
+                    <input type="number" id="manual-price" class="manual-input" placeholder="0.00">
                 </div>
+                <select id="manual-tax" class="manual-input" style="width: 100%; margin-bottom: 10px;">
+                    <option value="0">0% IVU (Comida)</option>
+                    <option value="0.115">11.5% IVU (Otros)</option>
+                </select>
                 <button class="btn btn-add" onclick="manualAdd()">+ AÑADIR ARTÍCULO</button>
 
                 <div id="list-render"></div>
@@ -140,7 +147,7 @@
                 </div>
 
                 <div class="photo-section">
-                    <div style="font-size:11px; font-weight:800; color:var(--primary); margin-bottom:8px;">📸 RECIBO FÍSICO (OPCIONAL)</div>
+                    <div style="font-size: 11px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">📸 RECIBO FÍSICO (OPCIONAL)</div>
                     <input type="file" id="receipt-file" accept="image/*" capture="environment" style="display:none;" onchange="compressAndPreview(this)">
                     <button class="btn" style="background:var(--primary); color:white; padding:10px; width:auto; font-size:12px; margin:0;" onclick="document.getElementById('receipt-file').click()">TOMAR FOTO</button>
                     <img id="photo-preview">
@@ -214,7 +221,7 @@
             } catch(e) { console.error(e); }
         });
 
-        // --- SINCRONIZACIÓN FAMILIAR ---
+        // SINCRONIZACIÓN
         function setupFamilySync(id) {
             if(unsubscribe) unsubscribe();
             familyId = id;
@@ -235,150 +242,3 @@
                 lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
             });
             isDirty = false;
-        }
-
-        function manageFamily() {
-            const op = prompt("1. Crear Código Familia\n2. Unirse con Código", "1");
-            if(op === "1") {
-                const code = "BORI-" + Math.floor(1000 + Math.random() * 9000);
-                if(confirm("Código: " + code)) updateUserFamily(code);
-            } else if(op === "2") {
-                const code = prompt("Escribe el código:");
-                if(code) updateUserFamily(code.toUpperCase());
-            }
-        }
-
-        async function updateUserFamily(id) {
-            await db.collection('users').doc(currentUser.uid).set({ familyId: id }, { merge: true });
-            setupFamilySync(id);
-        }
-
-        // --- NAVEGACIÓN ---
-        function switchView(v) {
-            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('view-'+v).classList.add('active');
-            document.getElementById('btn-nav-'+v).classList.add('active');
-        }
-
-        // --- COMPRA ---
-        window.manualAdd = () => {
-            const n = document.getElementById('manual-name').value;
-            const p = parseFloat(document.getElementById('manual-price').value);
-            if(!p) return;
-            cart.push({name: n || "Producto", price: p, qty: 1});
-            document.getElementById('manual-name').value = ""; document.getElementById('manual-price').value = "";
-            markDirty(); saveAndSync();
-        };
-
-        window.updateQty = (i, amt) => {
-            cart[i].qty += amt;
-            if(cart[i].qty <= 0) cart.splice(i, 1);
-            markDirty(); saveAndSync();
-        };
-
-        function renderCart() {
-            const r = document.getElementById('list-render'); r.innerHTML = "";
-            cart.forEach((item, i) => {
-                r.innerHTML += `<div class="item-row"><div><b>${item.name}</b><br><small>$${item.price.toFixed(2)}</small></div><div class="qty-controls"><button class="qty-btn" onclick="updateQty(${i},-1)">-</button><b>${item.qty}</b><button class="qty-btn" onclick="updateQty(${i},1)">+</button></div><b>$${(item.price*item.qty).toFixed(2)}</b></div>`;
-            });
-        }
-
-        function calc() {
-            let total = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
-            document.getElementById('total-display').innerText = `$${total.toFixed(2)}`;
-            const ebt = parseFloat(document.getElementById('ebt-val').value) || 0;
-            const pct = ebt > 0 ? Math.min((total/ebt)*100, 100) : 0;
-            document.getElementById('progress-fill').style.width = pct + "%";
-            document.getElementById('ebt-left').innerText = `$${(ebt - total).toFixed(2)}`;
-            document.getElementById('ebt-left').style.color = (ebt - total) < 0 ? 'var(--danger)' : 'var(--success)';
-            document.getElementById('ebt-pct').innerText = Math.round(pct) + "%";
-        }
-
-        window.markDirty = () => { isDirty = true; calc(); };
-        
-        window.compressAndPreview = (input) => {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image(); img.src = e.target.result;
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d');
-                        canvas.width = 500; canvas.height = img.height * (500/img.width);
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        base64Image = canvas.toDataURL('image/jpeg', 0.5);
-                        document.getElementById('photo-preview').src = base64Image;
-                        document.getElementById('photo-preview').style.display='block';
-                    }
-                }
-                reader.readAsDataURL(input.files[0]);
-            }
-        };
-
-        window.finalizePurchase = async () => {
-            if(!cart.length || !currentUser) return;
-            if(!confirm("¿Finalizar compra?")) return;
-            const total = document.getElementById('total-display').innerText;
-            const date = new Date().toLocaleString();
-            await db.collection('users').doc(currentUser.uid).collection('history').add({
-                date: date, total: total, photo: base64Image, timestamp: firebase.firestore.FieldValue.serverTimestamp()
-            });
-            cart = []; planningList = []; await saveAndSync();
-            alert("¡Recibo guardado!"); location.reload();
-        };
-
-        async function loadCloudHistory() {
-            if(!currentUser) return;
-            const snap = await db.collection('users').doc(currentUser.uid).collection('history').orderBy('timestamp','desc').limit(10).get();
-            const list = document.getElementById('history-list'); list.innerHTML = "";
-            snap.forEach(doc => {
-                const p = doc.data();
-                const img = p.photo ? `<img src="${p.photo}" style="width:40px; height:40px; border-radius:5px; margin-right:10px;" onclick="window.open().document.write('<img src=\\'${p.photo}\\' style=\\'width:100%\\'>')">` : "";
-                list.innerHTML += `
-                    <div class="history-card">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                            <div><small>${p.date}</small><br><b style="font-size:18px; color:var(--success);">${p.total}</b></div>
-                            ${img}
-                        </div>
-                        <button class="btn-wa" onclick="shareWhatsApp('${p.date}', '${p.total}')">📲 COMPARTIR RECIBO</button>
-                    </div>`;
-            });
-        }
-
-        window.shareWhatsApp = (date, total) => {
-            const msg = `🛒 *Gasto Exacto PR - Recibo Digital*\n\n📅 *Fecha:* ${date}\n💰 *Total:* ${total}\n\n🇵🇷 _¡Hoy ahorramos de show!_`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
-        }
-
-        window.addPlanItem = () => {
-            const n = document.getElementById('plan-input').value; if(!n) return;
-            planningList.push(n); document.getElementById('plan-input').value = "";
-            renderPlan(); markDirty(); saveAndSync();
-        };
-
-        function renderPlan() {
-            const r = document.getElementById('plan-render'); r.innerHTML = "";
-            planningList.forEach((n, i) => {
-                r.innerHTML += `<div class="item-row"><span>${n}</span><button class="qty-btn" style="background:var(--success); width:auto; padding:5px 12px; margin:0;" onclick="moveToCart(${i})">🛒</button></div>`;
-            });
-        }
-
-        window.moveToCart = (i) => {
-            const p = prompt(`Precio de ${planningList[i]}?`, "0.00");
-            if(p) {
-                cart.push({name: planningList[i], price: parseFloat(p), qty: 1});
-                planningList.splice(i, 1); renderCart(); renderPlan(); markDirty(); saveAndSync(); switchView('cart');
-            }
-        };
-
-        window.updateSuper = (n, b, c) => {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            b.classList.add('active'); document.documentElement.style.setProperty('--brand-color', c);
-        };
-
-        window.loginWithGoogle = async () => { try { await auth.signInWithPopup(provider); } catch(e) {} };
-        window.logout = () => { auth.signOut(); location.reload(); };
-        window.enterAsGuest = () => { document.getElementById('auth-screen').style.display='none'; };
-    </script>
-</body>
-</html>
